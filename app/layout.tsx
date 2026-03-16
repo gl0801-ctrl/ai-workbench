@@ -7,10 +7,12 @@ import type { Metadata, Viewport } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleTagManager, GoogleAnalytics } from "@next/third-parties/google";
 import { getServerSideConfig } from "./config/server";
+import { AntdRegistry } from "@ant-design/nextjs-registry";
+import { AntdProvider } from "./components/AntdProvider";
 
 export const metadata: Metadata = {
   title: "NextChat",
-  description: "Your personal ChatGPT Chat Bot.",
+  description: "企业级 AI 助手平台",
   appleWebApp: {
     title: "NextChat",
     statusBarStyle: "default",
@@ -50,7 +52,9 @@ export default function RootLayout({
         <script src="/serviceWorkerRegister.js" defer></script>
       </head>
       <body>
-        {children}
+        <AntdRegistry>
+          <AntdProvider>{children}</AntdProvider>
+        </AntdRegistry>
         {serverConfig?.isVercel && (
           <>
             <SpeedInsights />

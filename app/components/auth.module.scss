@@ -46,11 +46,6 @@
       .top-banner-close {
         right: 10px;
       }
-      .top-banner-inner {
-        .top-banner-logo {
-          margin-right: 8px;
-        }
-      }
     }
   }
 
@@ -65,7 +60,12 @@
 
   .auth-logo {
     margin-top: 10vh;
-    transform: scale(1.4);
+
+    .auth-logo-text {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--black);
+    }
   }
 
   .auth-title {

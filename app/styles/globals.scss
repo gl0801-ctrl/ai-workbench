@@ -4,13 +4,13 @@
 @mixin light {
   --theme: light;
 
-  /* color */
+  /* color - antd 蓝色主题 */
   --white: white;
   --black: rgb(48, 48, 48);
   --gray: rgb(250, 250, 250);
-  --primary: rgb(29, 147, 171);
-  --second: rgb(231, 248, 255);
-  --hover-color: #f3f3f3;
+  --primary: #1677ff;
+  --second: #f0f5ff;
+  --hover-color: #e6f4ff;
   --bar-color: rgba(0, 0, 0, 0.1);
   --theme-color: var(--gray);
 
@@ -19,19 +19,19 @@
   --card-shadow: 0px 2px 4px 0px rgb(0, 0, 0, 0.05);
 
   /* stroke */
-  --border-in-light: 1px solid rgb(222, 222, 222);
+  --border-in-light: 1px solid #e8e8e8;
 }
 
 @mixin dark {
   --theme: dark;
 
-  /* color */
+  /* color - antd 蓝色主题 (暗色) */
   --white: rgb(30, 30, 30);
   --black: rgb(187, 187, 187);
   --gray: rgb(21, 21, 21);
-  --primary: rgb(29, 147, 171);
-  --second: rgb(27 38 42);
-  --hover-color: #323232;
+  --primary: #1677ff;
+  --second: rgb(17, 24, 39);
+  --hover-color: #1d2c45;
 
   --bar-color: rgba(255, 255, 255, 0.1);
 
@@ -59,9 +59,9 @@
 :root {
   @include light;
 
-  --window-width: 90vw;
-  --window-height: 90vh;
-  --sidebar-width: 300px;
+  --window-width: 100vw;
+  --window-height: 100vh;
+  --sidebar-width: 280px;
   --window-content-width: calc(100% - var(--sidebar-width));
   --message-max-width: 80%;
   --full-height: 100%;
@@ -81,29 +81,22 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    @include dark;
-  }
-}
+/* 企业应用强制 light 模式，避免刷新闪黑 */
 
 html {
-  height: var(--full-height);
+  height: 100%;
 
   font-family: "Noto Sans", "SF Pro SC", "SF Pro Text", "SF Pro Icons",
     "PingFang SC", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
 }
 
 body {
-  background-color: var(--gray);
+  background-color: var(--white);
   color: var(--black);
   margin: 0;
   padding: 0;
-  height: var(--full-height);
+  height: 100vh;
   width: 100vw;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   user-select: none;
   touch-action: pan-x pan-y;
   overflow: hidden;

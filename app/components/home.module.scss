@@ -1,42 +1,95 @@
-@mixin container {
-  background-color: var(--white);
-  border: var(--border-in-light);
-  border-radius: 20px;
-  box-shadow: var(--shadow);
-  color: var(--black);
-  background-color: var(--white);
-  min-width: 600px;
-  min-height: 370px;
-  max-width: 1200px;
+/* ========== 新布局：antd Layout 配合 ========== */
 
-  display: flex;
+.app-layout {
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
   overflow: hidden;
-  box-sizing: border-box;
-
-  width: var(--window-width);
-  height: var(--window-height);
+  background: var(--white) !important;
 }
 
-.container {
-  @include container();
+.app-header {
+  display: flex !important;
+  align-items: center !important;
+  background: #fff !important;
+  border-bottom: 1px solid #e8e8e8;
+  padding: 0 24px !important;
+  height: 56px !important;
+  line-height: 56px !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  z-index: 10;
+  flex-shrink: 0;
 }
 
-@media only screen and (min-width: 600px) {
-  .tight-container {
-    --window-width: 100vw;
-    --window-height: var(--full-height);
-    --window-content-width: calc(100% - var(--sidebar-width));
+.app-header-toggle {
+  font-size: 18px;
+  margin-right: 12px;
+  color: #595959;
 
-    @include container();
-
-    max-width: 100vw;
-    max-height: var(--full-height);
-
-    border-radius: 0;
-    border: 0;
+  &:hover {
+    color: var(--primary) !important;
+    background: var(--hover-color) !important;
   }
 }
 
+.app-header-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1d2129;
+  letter-spacing: 0.5px;
+}
+
+.app-body {
+  flex: 1 !important;
+  overflow: hidden !important;
+  background: var(--white) !important;
+}
+
+.app-sider {
+  background: var(--second) !important;
+  border-right: 1px solid #e8e8e8;
+  overflow: hidden !important;
+  height: 100% !important;
+  transition: all 0.2s ease !important;
+
+  :global(.ant-layout-sider-children) {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+.app-content {
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: var(--white) !important;
+  height: 100% !important;
+}
+
+/* ========== 侧边栏内容 ========== */
+
+.sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.sidebar-inner .sidebar-body {
+  flex: 1;
+  overflow: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-inner .sidebar-tail {
+  flex-shrink: 0;
+}
+
+/* 保留旧 .sidebar 供 SD 等子页面使用 */
 .sidebar {
   top: 0;
   width: var(--sidebar-width);
@@ -95,10 +148,12 @@
 }
 
 .window-content {
-  width: var(--window-content-width);
+  width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  flex: 1;
 }
 
 .mobile {
@@ -106,15 +161,6 @@
 }
 
 @media only screen and (max-width: 600px) {
-  .container {
-    min-height: unset;
-    min-width: unset;
-    max-height: unset;
-    min-width: unset;
-    border: 0;
-    border-radius: 0;
-  }
-
   .sidebar {
     position: absolute;
     left: -100%;
@@ -181,7 +227,7 @@
   transition: background-color 0.3s ease;
   cursor: pointer;
   user-select: none;
-  border: 2px solid transparent;
+  border: 1px solid transparent;
   position: relative;
   content-visibility: auto;
 }

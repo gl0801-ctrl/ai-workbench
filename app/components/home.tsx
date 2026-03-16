@@ -5,8 +5,7 @@ require("../polyfill");
 import { useEffect, useState } from "react";
 import styles from "./home.module.scss";
 
-import BotIcon from "../icons/bot.svg";
-import LoadingIcon from "../icons/three-dots.svg";
+import { Spin } from "antd";
 
 import { getCSSVar, useMobileScreen } from "../utils";
 
@@ -14,7 +13,7 @@ import dynamic from "next/dynamic";
 import { Path, SlotID } from "../constant";
 import { ErrorBoundary } from "./error";
 
-import { getISOLang, getLang } from "../locales";
+import { getISOLang } from "../locales";
 
 import {
   HashRouter as Router,
@@ -28,14 +27,15 @@ import { AuthPage } from "./auth";
 import { getClientConfig } from "../config/client";
 import { type ClientApi, getClientApi } from "../client/api";
 import { useAccessStore } from "../store";
-import clsx from "clsx";
 import { initializeMcpSystem, isMcpEnabled } from "../mcp/actions";
+import { useState as useReactState } from "react";
+import { Layout, Button } from "antd";
+import { MenuFoldOutlined, MenuUnfoldOutlined } from "@ant-design/icons";
 
 export function Loading(props: { noLogo?: boolean }) {
   return (
-    <div className={clsx("no-dark", styles["loading-content"])}>
-      {!props.noLogo && <BotIcon />}
-      <LoadingIcon />
+    <div className={styles["loading-content"]}>
+      <Spin size="large" />
     </div>
   );
 }
@@ -158,17 +158,13 @@ export function WindowContent(props: { children: React.ReactNode }) {
 }
 
 function Screen() {
-  const config = useAppConfig();
   const location = useLocation();
   const isArtifact = location.pathname.includes(Path.Artifacts);
-  const isHome = location.pathname === Path.Home;
   const isAuth = location.pathname === Path.Auth;
   const isSd = location.pathname === Path.Sd;
   const isSdNew = location.pathname === Path.SdNew;
-
   const isMobileScreen = useMobileScreen();
-  const shouldTightBorder =
-    getClientConfig()?.isApp || (config.tightBorder && !isMobileScreen);
+  const [collapsed, setCollapsed] = useReactState(false);
 
   useEffect(() => {
     loadAsyncGoogleFont();
@@ -181,18 +177,35 @@ function Screen() {
       </Routes>
     );
   }
-  const renderContent = () => {
-    if (isAuth) return <AuthPage />;
-    if (isSd) return <Sd />;
-    if (isSdNew) return <Sd />;
-    return (
-      <>
-        <SideBar
-          className={clsx({
-            [styles["sidebar-show"]]: isHome,
-          })}
+
+  if (isAuth) return <AuthPage />;
+
+  if (isSd || isSdNew) return <Sd />;
+
+  return (
+    <Layout className={styles["app-layout"]}>
+      <Layout.Header className={styles["app-header"]}>
+        <Button
+          type="text"
+          icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+          onClick={() => setCollapsed(!collapsed)}
+          className={styles["app-header-toggle"]}
         />
-        <WindowContent>
+        <span className={styles["app-header-title"]}>AI工作台</span>
+      </Layout.Header>
+      <Layout hasSider className={styles["app-body"]}>
+        <Layout.Sider
+          width={280}
+          className={styles["app-sider"]}
+          theme="light"
+          collapsible
+          collapsed={collapsed}
+          collapsedWidth={0}
+          trigger={null}
+        >
+          <SideBar />
+        </Layout.Sider>
+        <Layout.Content className={styles["app-content"]}>
           <Routes>
             <Route path={Path.Home} element={<Chat />} />
             <Route path={Path.NewChat} element={<NewChat />} />
@@ -203,20 +216,9 @@ function Screen() {
             <Route path={Path.Settings} element={<Settings />} />
             <Route path={Path.McpMarket} element={<McpMarketPage />} />
           </Routes>
-        </WindowContent>
-      </>
-    );
-  };
-
-  return (
-    <div
-      className={clsx(styles.container, {
-        [styles["tight-container"]]: shouldTightBorder,
-        [styles["rtl-screen"]]: getLang() === "ar",
-      })}
-    >
-      {renderContent()}
-    </div>
+        </Layout.Content>
+      </Layout>
+    </Layout>
   );
 }
 

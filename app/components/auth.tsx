@@ -7,9 +7,7 @@ import { useAccessStore } from "../store";
 import Locale from "../locales";
 import Delete from "../icons/close.svg";
 import Arrow from "../icons/arrow.svg";
-import Logo from "../icons/logo.svg";
 import { useMobileScreen } from "@/app/utils";
-import BotIcon from "../icons/bot.svg";
 import { getClientConfig } from "../config/client";
 import { PasswordInput } from "./ui-lib";
 import LeftIcon from "@/app/icons/left.svg";
@@ -18,7 +16,6 @@ import {
   trackSettingsPageGuideToCPaymentClick,
   trackAuthorizationPageButtonToCPaymentClick,
 } from "../utils/auth-settings-events";
-import clsx from "clsx";
 
 const storage = safeLocalStorage();
 
@@ -56,8 +53,8 @@ export function AuthPage() {
           onClick={() => navigate(Path.Home)}
         ></IconButton>
       </div>
-      <div className={clsx("no-dark", styles["auth-logo"])}>
-        <BotIcon />
+      <div className={styles["auth-logo"]}>
+        <span className={styles["auth-logo-text"]}>NextChat</span>
       </div>
 
       <div className={styles["auth-title"]}>{Locale.Auth.Title}</div>
@@ -165,8 +162,7 @@ function TopBanner() {
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <div className={clsx(styles["top-banner-inner"], "no-dark")}>
-        <Logo className={styles["top-banner-logo"]}></Logo>
+      <div className={styles["top-banner-inner"]}>
         <span>
           {Locale.Auth.TopTips}
           <a
